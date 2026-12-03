@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Orçamento - Aurale{% endblock %}
+
+{% block styles %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="{{ url_for('orcamento.static', filename='css/orcamento.css') }}" />
+{% endblock %}
+
+{% macro campo(field, col="col-md-6") %}
+<div class="{{ col }}">
+  {{ field.label(class="form-label") }}
+  {% set classe = "form-select" if field.type == "SelectField" else "form-control" %}
+  {{ field(class=classe ~ (" is-invalid" if field.errors else "")) }}
+  {% for erro in field.errors %}
+  <div class="invalid-feedback">{{ erro }}</div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<!-- HERO -->
+<header class="hero-orcamento text-center">
+  <div class="container">
+    <p class="hero-label">Aurale · Orçamento</p>
+    <h1>Solicite seu<br />Orçamento</h1>
+    <p class="hero-sub">
+      Preencha o formulário e receberá um orçamento personalizado em até
+      24 horas, sem compromisso.
+    </p>
+  </div>
+</header>
+
+<!-- FORMULÁRIO -->
+<main class="container form-wrapper">
+  <form class="form-card" id="form-orcamento" method="POST" action="{{ url_for('orcamento.solicitar') }}" novalidate>
+    {{ form.hidden_tag() }}
+
+    {% if form.errors or erros_itens %}
+    <div class="alert alert-danger" role="alert">
+      Verifique os campos destacados abaixo antes de enviar.
+    </div>
+    {% endif %}
+
+    <h2 class="form-title">Seus dados</h2>
+    <div class="row g-3">
+      {{ campo(form.nome) }}
+      {{ campo(form.email) }}
+      {{ campo(form.telefone) }}
+      {{ campo(form.convidados) }}
+    </div>
+
+    <h2 class="form-title mt-5">Sobre o evento</h2>
+    <div class="row g-3">
+      {{ campo(form.tipo_evento) }}
+      {{ campo(form.data_evento) }}
+    </div>
+
+    <h2 class="form-title mt-5 mb-1">Itens desejados</h2>
+    <p class="form-hint">Selecione os itens que deseja locar e ajuste a quantidade</p>
+
+    {% for erro in erros_itens %}
+    <div class="alert alert-warning py-2 small" role="alert">{{ erro }}</div>
+    {% endfor %}
+
+    {% for categoria, produtos in agrupados.items() %}
+    <p class="categoria-titulo">{{ categoria }}</p>
+    <div class="row g-2 chips-grid mb-3">
+      {% for produto in produtos %}
+      {% set chave = "item-" ~ produto.id %}
+      <div class="col-6 col-md-4">
+        <input
+          type="checkbox"
+          class="chip-input"
+          id="{{ chave }}"
+          name="{{ chave }}"
+          data-preco="{{ produto.preco }}"
+          {% if chave in selecionados %}checked{% endif %}
+        />
+        <label for="{{ chave }}" class="chip">
+          {{ produto.nome }}<span class="chip-preco">{{ produto.preco | brl }}</span>
+        </label>
+        <input
+          type="number"
+          min="1"
+          max="500"
+          value="{{ selecionados.get('qtd-' ~ produto.id, 1) }}"
+          class="form-control chip-qtd"
+          id="qtd-{{ chave }}"
+          name="qtd-{{ produto.id }}"
+          aria-label="Quantidade de {{ produto.nome }}"
+        />
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info small">Nenhum item cadastrado no catálogo no momento.</div>
+    {% endfor %}
+
+    <!-- SIMULAÇÃO DE VALOR -->
+    <div class="estimativa mt-4">
+      <p class="estimativa-titulo">Simulação de valor</p>
+      <p class="form-hint mb-0">
+        O total é atualizado automaticamente. O valor final é confirmado
+        pela Aurale ao salvar o orçamento.
+      </p>
+      <div class="estimativa-rodape">
+        <button class="btn btn-aurale-outline" type="button" id="btn-calcular">
+          Calcular orçamento
+        </button>
+        <h3 id="resultado">Total: R$ 0,00</h3>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      {{ form.observacoes.label(class="form-label") }}
+      {{ form.observacoes(class="form-control" ~ (" is-invalid" if form.observacoes.errors else ""), rows=4,
+         placeholder="Tema da festa, necessidades específicas, dúvidas...") }}
+      {% for erro in form.observacoes.errors %}
+      <div class="invalid-feedback">{{ erro }}</div>
+      {% endfor %}
+    </div>
+
+    {{ form.enviar(class="btn btn-aurale-enviar w-100 mt-4") }}
+    <button class="btn btn-link btn-limpar w-100 mt-2" type="reset" id="btn-reset">
+      Limpar
+    </button>
+
+    <p class="text-center mt-3 mb-0 small">
+      Já fez uma solicitação?
+      <a href="{{ url_for('orcamento.consultar') }}" class="link-aurale">Consulte pelo protocolo</a>
+    </p>
+  </form>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('orcamento.static', filename='js/orcamento.js') }}"></script>
+{% endblock %}

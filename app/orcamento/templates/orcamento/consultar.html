@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Consultar Orçamento - Aurale{% endblock %}
+
+{% block styles %}
+<link
+  href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="{{ url_for('orcamento.static', filename='css/orcamento.css') }}" />
+{% endblock %}
+
+{% block content %}
+<header class="hero-orcamento text-center">
+  <div class="container">
+    <p class="hero-label">Aurale · Orçamento</p>
+    <h1>Consultar<br />Orçamento</h1>
+    <p class="hero-sub">
+      Digite o protocolo que você recebeu ao enviar sua solicitação.
+    </p>
+  </div>
+</header>
+
+<main class="container form-wrapper consulta-wrapper">
+  <form class="form-card" method="POST" action="{{ url_for('orcamento.consultar') }}" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form.protocolo.label(class="form-label") }}
+    <div class="input-group has-validation">
+      {{ form.protocolo(class="form-control text-uppercase" ~ (" is-invalid" if form.protocolo.errors else "")) }}
+      {{ form.consultar(class="btn btn-aurale-enviar px-4") }}
+      {% for erro in form.protocolo.errors %}
+      <div class="invalid-feedback">{{ erro }}</div>
+      {% endfor %}
+    </div>
+    <p class="text-center mt-4 mb-0 small">
+      Ainda não pediu?
+      <a href="{{ url_for('orcamento.solicitar') }}" class="link-aurale">Solicite um orçamento</a>
+    </p>
+  </form>
+</main>
+{% endblock %}
