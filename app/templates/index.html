@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block styles %}<link href="{{ url_for('static', filename='css/index.css') }}" rel="stylesheet">{% endblock %}
+{% block content %}
+
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Lado esquerdo -->
+          <div class="col-12 col-md-7">
+            <p class="hero-subtitulo">LOCAÇÃO DE FESTAS • BRINQUEDOS • SALÃO</p>
+
+            <h1 class="hero-titulo">
+              SUA FESTA<br />
+              MERECE<br />
+              BRILHAR
+            </h1>
+
+            <p class="hero-texto">
+              Alugue tudo o que você precisa para criar momentos mágicos e
+              inesquecíveis — do salão à decoração.
+            </p>
+
+            <div class="hero-botoes">
+              <a href="{{ pagina_url('orcamento') }}" class="btn-orcamento">
+                SOLICITAR ORÇAMENTO
+              </a>
+
+              <a href="{{ pagina_url('catalogo') }}" class="btn-catalogo"> VER CATÁLOGO </a>
+            </div>
+          </div>
+
+          <!-- Lado direito -->
+          <div class="col-12 col-md-5 hero-ilustracao">
+            <img src="{{ url_for('static', filename='img/grafismo-aurale.png') }}" alt="" class="hero-grafismo" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="numeros">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-6 col-md-3 numero-item">
+            <strong>500+</strong>
+            <span>EVENTOS REALIZADOS</span>
+          </div>
+
+          <div class="col-6 col-md-3 numero-item">
+            <strong>200</strong>
+            <span>LUGARES NO SALÃO</span>
+          </div>
+
+          <div class="col-6 col-md-3 numero-item">
+            <strong>{{ total_produtos }}</strong>
+            <span>ITENS CADASTRADOS</span>
+          </div>
+
+          <div class="col-6 col-md-3 numero-item">
+            <strong>10</strong>
+            <span>ANOS DE EXPERIÊNCIA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="servicos">
+      <div class="container">
+        <div class="servicos-cabecalho text-center">
+          <p class="servicos-subtitulo">NOSSOS SERVIÇOS</p>
+
+          <h2 class="servicos-titulo">
+            TUDO PARA A<br />
+            SUA CELEBRAÇÃO
+          </h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="servico-card">
+              <i class="bi bi-house-door servico-icone"></i>
+
+              <h3>Salão de Festas</h3>
+
+              <p>
+                Espaço climatizado para até 200 pessoas, com estrutura completa
+                para o seu evento.
+              </p>
+
+              <a href="{{ pagina_url('salao') }}">VER MAIS →</a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="servico-card">
+              <i class="bi bi-stars servico-icone"></i>
+
+              <h3>Itens de Decoração</h3>
+
+              <p>
+                Mesas, painéis, arranjos e muito mais para deixar seu evento
+                lindo.
+              </p>
+
+              <a href="{{ pagina_url('catalogo') }}#decoracao">VER MAIS →</a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="servico-card">
+              <i class="bi bi-balloon servico-icone"></i>
+
+              <h3>Brinquedos</h3>
+
+              <p>
+                Diversão garantida: infláveis, jogos e atrações para a garotada.
+              </p>
+
+              <a href="{{ pagina_url('catalogo') }}#brinquedos">VER MAIS →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container text-center">
+        <h2 class="cta-titulo">PRONTO PARA CELEBRAR?</h2>
+
+        <p class="cta-texto">
+          Solicite um orçamento gratuito e sem compromisso. Respondemos em até
+          24 horas!
+        </p>
+
+        <a href="{{ pagina_url('orcamento') }}" class="cta-botao"> SOLICITAR ORÇAMENTO </a>
+      </div>
+    </section>
+
+    <section class="depoimentos">
+      <div class="container">
+        <h2 class="depoimentos-titulo text-center">
+          O QUE DIZEM NOSSOS CLIENTES
+        </h2>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="depoimento-card">
+              <div class="estrelas">★★★★★</div>
+              <p>
+                “Salão lindo, atendimento impecável. O aniversário da minha
+                filha foi um sonho!”
+              </p>
+
+              <strong>Ana Paula</strong>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="depoimento-card">
+              <div class="estrelas">★★★★★</div>
+              <p>
+                “Alugamos decoração e brinquedos. Entrega no prazo e tudo em
+                perfeito estado. Super recomendo!”
+              </p>
+
+              <strong>Ricardo Mendes</strong>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="depoimento-card">
+              <div class="estrelas">★★★★★</div>
+              <p>
+                “O melhor custo-benefício da região. Já é a terceira festa que
+                faço com a Aurale.”
+              </p>
+
+              <strong>Juliana Costa</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% endblock %}

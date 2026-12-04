@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Orçamento {{ orcamento.protocolo }} - Aurale{% endblock %}
+
+{% block styles %}
+<link
+  href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="{{ url_for('orcamento.static', filename='css/orcamento.css') }}" />
+{% endblock %}
+
+{% block content %}
+<header class="hero-orcamento text-center">
+  <div class="container">
+    <p class="hero-label">Aurale · Orçamento</p>
+    <h1>Seu<br />Orçamento</h1>
+    <p class="hero-sub">
+      Recebemos sua solicitação! Retornaremos em até 24 horas pelo e-mail ou
+      telefone informado.
+    </p>
+  </div>
+</header>
+
+<main class="container form-wrapper">
+  <div class="form-card">
+    <div class="protocolo-box text-center mb-4">
+      <p class="form-label mb-1">Protocolo</p>
+      <p class="protocolo-codigo mb-1">{{ orcamento.protocolo }}</p>
+      {% set cor = {"Pendente": "warning", "Aprovado": "success", "Recusado": "danger"}.get(orcamento.status, "secondary") %}
+      <span class="badge text-bg-{{ cor }}">{{ orcamento.status }}</span>
+      <p class="form-hint mt-2 mb-0">
+        Solicitado em {{ orcamento.criado_em.strftime("%d/%m/%Y às %H:%M") }}.
+        Guarde este código para consultar seu orçamento depois.
+      </p>
+    </div>
+
+    <h2 class="form-title">Seus dados</h2>
+    <dl class="row resumo">
+      <dt class="col-sm-4">Nome</dt><dd class="col-sm-8">{{ orcamento.nome }}</dd>
+      <dt class="col-sm-4">E-mail</dt><dd class="col-sm-8">{{ orcamento.email }}</dd>
+      <dt class="col-sm-4">Telefone</dt><dd class="col-sm-8">{{ orcamento.telefone }}</dd>
+    </dl>
+
+    <h2 class="form-title mt-4">Sobre o evento</h2>
+    <dl class="row resumo">
+      <dt class="col-sm-4">Tipo</dt><dd class="col-sm-8">{{ orcamento.tipo_evento }}</dd>
+      <dt class="col-sm-4">Data</dt><dd class="col-sm-8">{{ orcamento.data_evento.strftime("%d/%m/%Y") }}</dd>
+      <dt class="col-sm-4">Convidados</dt><dd class="col-sm-8">{{ orcamento.convidados }}</dd>
+      {% if orcamento.observacoes %}
+      <dt class="col-sm-4">Observações</dt><dd class="col-sm-8">{{ orcamento.observacoes }}</dd>
+      {% endif %}
+    </dl>
+
+    <h2 class="form-title mt-4">Itens</h2>
+    <div class="table-responsive">
+      <table class="table align-middle tabela-itens">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th class="text-center">Qtd.</th>
+            <th class="text-end">Unitário</th>
+            <th class="text-end">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in orcamento.itens %}
+          <tr>
+            <td>{{ item.nome_produto }}</td>
+            <td class="text-center">{{ item.quantidade }}</td>
+            <td class="text-end">{{ item.preco_unitario | brl }}</td>
+            <td class="text-end">{{ item.subtotal | brl }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" class="text-end">Total estimado</th>
+            <th class="text-end total-final">{{ orcamento.valor_total | brl }}</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+      <a href="{{ url_for('orcamento.solicitar') }}" class="btn btn-aurale-outline">Novo orçamento</a>
+      <a href="{{ url_for('orcamento.consultar') }}" class="btn btn-aurale-outline">Consultar outro protocolo</a>
+    </div>
+  </div>
+</main>
+{% endblock %}
