@@ -6,8 +6,8 @@
 <main class="container my-5">
   <h1>Painel</h1>
   <p class="text-muted">
-    Página de apoio para acompanhar os orçamentos e mensagens de contato
-    salvos no banco de dados.
+    Página de apoio para acompanhar os orçamentos, mensagens de contato e
+    agendamentos de visita salvos no banco de dados.
   </p>
 
   <section class="mt-4">
@@ -83,8 +83,37 @@
   </section>
 
   <section class="mt-5">
-    <h2>Agendamento de visitas (Salão)</h2>
-    <p class="text-muted">Em breve — módulo do Salão ainda não integrado.</p>
+    <h2>Agendamentos de visita (Salão)</h2>
+    {% if visitas %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Data da visita</th>
+            <th>Horário</th>
+            <th>Observações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for visita in visitas %}
+          <tr>
+            <td>{{ visita.nome }}</td>
+            <td>{{ visita.email }}</td>
+            <td>{{ visita.telefone }}</td>
+            <td>{{ visita.data_visita.strftime('%d/%m/%Y') }}</td>
+            <td>{{ visita.horario }}</td>
+            <td>{{ visita.observacoes or '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>Nenhum agendamento de visita ainda.</p>
+    {% endif %}
   </section>
 </main>
 {% endblock %}
