@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Salão de Festas | Aurale{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/salao.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container" style="max-width: 768px">
+        <p class="eyebrow">Aurale · Espaço para Eventos</p>
+        <h1 class="titulo">Salão de<br>Festas</h1>
+        <p class="lead">
+            Um espaço elegante e versátil para transformar qualquer
+            celebração em uma experiência única.
+        </p>
+    </div>
+</section>
+
+<!-- GALERIA DE FOTOS -->
+<section class="container py-5" style="max-width: 1152px">
+    <div class="row g-3">
+
+        {% set fotos = [
+            ('vistaGeral.jpeg', 'Vista geral do salão'),
+            ('areaDecorada.jpeg', 'Área decorada'),
+            ('espacoKids.jpeg', 'Espaço kids'),
+            ('mesaBuffet.jpeg', 'Mesa de buffet'),
+            ('iluminacaoNoturna.jpeg', 'Iluminação noturna'),
+            ('areaExterna.jpeg', 'Área externa')
+        ] %}
+
+        {% for imagem, descricao in fotos %}
+        <div class="col-6 col-md-4">
+            <div class="foto">
+                <div class="foto-img">
+                    <img src="{{ url_for('static', filename='img/' + imagem) }}"
+                         alt="{{ descricao }}">
+                </div>
+                <span>{{ descricao }}</span>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- ESTRUTURA -->
+<section class="estrutura">
+    <div class="container" style="max-width: 1152px">
+        <h2 class="titulo">Estrutura &amp; Diferenciais</h2>
+
+        <div class="row g-4">
+
+            {% set diferenciais = [
+                ('👥', 'Capacidade', 'Até 200 pessoas sentadas confortavelmente, com espaço para dança.'),
+                ('❄️', 'Climatização', 'Ar-condicionado central de alta eficiência para o conforto de todos.'),
+                ('🍽️', 'Cozinha Equipada', 'Cozinha semi-industrial disponível para buffets e fornecedores.'),
+                ('🅿️', 'Estacionamento', 'Estacionamento gratuito com capacidade para 50 veículos.'),
+                ('♿', 'Acessibilidade', 'Rampas de acesso e banheiros adaptados para cadeirantes.'),
+                ('🔒', 'Segurança', 'Câmeras de segurança e portaria 24h durante os eventos.')
+            ] %}
+
+            {% for icone, titulo, descricao in diferenciais %}
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="feature">
+                    <span class="ico">{{ icone }}</span>
+                    <div>
+                        <h3>{{ titulo }}</h3>
+                        <p>{{ descricao }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<!-- PACOTES -->
+<section class="pacotes container py-5 my-3" style="max-width: 1152px">
+    <h2 class="titulo">Pacotes Disponíveis</h2>
+    <p class="sub">Escolha o pacote ideal para o seu evento</p>
+
+    <div class="row g-4">
+
+        {% set pacotes = [
+            ('4 horas', 'Básico', 'R$ 1.200',
+            ['Salão para até 100 pessoas', 'Mesas e cadeiras', 'Banheiros', 'Limpeza pós-evento']),
+            ('8 horas', 'Completo', 'R$ 2.500',
+            ['Salão para até 200 pessoas', 'Mesas e cadeiras decoradas', 'Cozinha equipada', 'Som ambiente', 'Estacionamento', 'Limpeza pós-evento']),
+            ('12 horas', 'Premium', 'R$ 3.800',
+            ['Tudo do pacote Completo', 'Iluminação cênica', 'Decoração inclusa', 'Equipe de apoio', 'Buffet de finger food', 'Fotógrafo incluso'])
+        ] %}
+
+        {% for horas, nome, preco, itens in pacotes %}
+        <div class="col-12 col-md-4">
+            <div class="pacote {% if nome == 'Completo' %}destaque{% endif %}">
+                <p class="horas">{{ horas }}</p>
+                <h3 class="titulo">{{ nome }}</h3>
+                <p class="preco">{{ preco }}</p>
+
+                <ul>
+                    {% for item in itens %}
+                    <li><span>✦</span> {{ item }}</li>
+                    {% endfor %}
+                </ul>
+
+                <a href="/orcamento" class="btn-pacote">
+                    Solicitar este pacote
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- AGENDAMENTO DE VISITA -->
+<section class="container py-5" id="agendamento">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+
+            <h2 class="titulo text-center">
+                Agende uma visita
+            </h2>
+
+            <p class="sub text-center">
+                Conheça nosso espaço e planeje sua celebração!
+            </p>
+
+            <form method="POST" action="{{ url_for('salao.salao') }}">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.nome.label(class="form-label") }}
+                    {{ form.nome(class="form-control", placeholder="Seu nome completo") }}
+                    {% for erro in form.nome.errors %}
+                        <small class="text-danger">{{ erro }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control", placeholder="seuemail@email.com") }}
+                    {% for erro in form.email.errors %}
+                        <small class="text-danger">{{ erro }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.telefone.label(class="form-label") }}
+                    {{ form.telefone(class="form-control", placeholder="(21) 99999-9999") }}
+                    {% for erro in form.telefone.errors %}
+                        <small class="text-danger">{{ erro }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form.data_visita.label(class="form-label") }}
+                        {{ form.data_visita(class="form-control") }}
+                        {% for erro in form.data_visita.errors %}
+                            <small class="text-danger">{{ erro }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ form.horario.label(class="form-label") }}
+                        {{ form.horario(class="form-control") }}
+                        {% for erro in form.horario.errors %}
+                            <small class="text-danger">{{ erro }}</small>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form.observacoes.label(class="form-label") }}
+                    {{ form.observacoes(class="form-control", rows="4", placeholder="Alguma informação adicional?") }}
+                    {% for erro in form.observacoes.errors %}
+                        <small class="text-danger">{{ erro }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="text-center">
+                    {{ form.enviar(class="btn btn-primary px-5") }}
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
