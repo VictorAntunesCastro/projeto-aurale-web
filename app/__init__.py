@@ -27,6 +27,9 @@ def create_app():
     from app.catalogo import catalogo_bp
     app.register_blueprint(catalogo_bp)
 
+    from app.salao import salao_bp
+    app.register_blueprint(salao_bp)
+
     # O módulo de orçamento depende do model Produto, ainda não entregue.
     if (Path(app.root_path) / 'models.py').exists():
         from app import models
