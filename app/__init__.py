@@ -36,7 +36,12 @@ def create_app():
         if hasattr(models, 'Produto'):
             from app.orcamento import orcamento_bp
             app.register_blueprint(orcamento_bp)
-    # Registrar aqui os blueprints de salão, catálogo e contato após integração.
+    from app.contato import contato_bp
+    app.register_blueprint(contato_bp)
+
+    from app.painel import painel_bp
+    app.register_blueprint(painel_bp)
+    # Registrar aqui o blueprint de salão após integração.
     @app.context_processor
     def navigation():
         def pagina_url(nome):
