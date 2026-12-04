@@ -5,3 +5,5 @@ contato_bp = Blueprint(
     __name__,
     template_folder="templates",
 )
+
+from app.contato import routes  # noqa: E402,F401

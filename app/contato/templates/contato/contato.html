@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Contato - Aurale{% endblock %}
+
+{% macro campo(field, rows=None) %}
+  {{ field.label(class="form-label") }}
+  {% if rows %}
+  {{ field(class="form-control" ~ (" is-invalid" if field.errors else ""), rows=rows) }}
+  {% else %}
+  {{ field(class="form-control" ~ (" is-invalid" if field.errors else "")) }}
+  {% endif %}
+  {% for erro in field.errors %}
+  <div class="invalid-feedback">{{ erro }}</div>
+  {% endfor %}
+{% endmacro %}
+
+{% block content %}
+<div class="contato-hero">
+  <div class="container">
+    <h1>Fale com a Aurale</h1>
+    <p class="mb-0">
+      Tire suas dúvidas, peça um orçamento ou venha conhecer nosso espaço.
+    </p>
+  </div>
+</div>
+
+<main class="container my-5">
+  <div class="row g-5">
+    <section class="col-lg-6">
+      <h2>Envie uma mensagem</h2>
+      <form method="POST" action="{{ url_for('contato.index') }}" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          {{ campo(form.nome) }}
+        </div>
+        <div class="mb-3">
+          {{ campo(form.email) }}
+        </div>
+        <div class="mb-3">
+          {{ campo(form.telefone) }}
+        </div>
+        <div class="mb-3">
+          {{ campo(form.mensagem, rows=4) }}
+        </div>
+
+        {{ form.enviar(class="btn btn-aurale") }}
+      </form>
+    </section>
+
+    <section class="col-lg-6">
+      <h2>Localização</h2>
+      <p>
+        <strong>Endereço:</strong> Rua Bernadinho rangel, 36<br />
+        <strong>Horário:</strong> Segunda a sábado, das 9h às 18h
+      </p>
+      <div class="mapa-aurale rounded overflow-hidden">
+        <iframe
+          src="https://www.google.com/maps?q=Rua%20Bernardinho%20Rangel%2C%2036%2C%20Pacheco%2C%20S%C3%A3o%20Gon%C3%A7alo%2C%20RJ%2C%20Brasil&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+  </div>
+
+  <section class="mt-5">
+    <h2>Perguntas Frequentes</h2>
+    <div class="accordion" id="faqAurale">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button
+            class="accordion-button"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq1"
+          >
+            Com quanto tempo de antecedência preciso reservar?
+          </button>
+        </h3>
+        <div
+          id="faq1"
+          class="accordion-collapse collapse show"
+          data-bs-parent="#faqAurale"
+        >
+          <div class="accordion-body">
+            Recomendamos reservar com pelo menos 15 dias de antecedência,
+            principalmente em datas de alta procura como fins de semana e
+            feriados.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq2"
+          >
+            Qual a política de cancelamento?
+          </button>
+        </h3>
+        <div
+          id="faq2"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqAurale"
+        >
+          <div class="accordion-body">
+            Cancelamentos feitos com até 7 dias de antecedência têm
+            reembolso integral do valor pago. Após esse prazo, consulte
+            nossas condições diretamente conosco.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq3"
+          >
+            Vocês fazem entrega e retirada dos itens?
+          </button>
+        </h3>
+        <div
+          id="faq3"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqAurale"
+        >
+          <div class="accordion-body">
+            Sim, fazemos entrega e retirada dos itens alugados na data
+            combinada. O valor do frete varia de acordo com a distância.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#faq4"
+          >
+            Quais formas de pagamento são aceitas?
+          </button>
+        </h3>
+        <div
+          id="faq4"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqAurale"
+        >
+          <div class="accordion-body">
+            Aceitamos Pix, cartão de crédito e débito, podendo o valor ser
+            parcelado conforme combinado no orçamento.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
