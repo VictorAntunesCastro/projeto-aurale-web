@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{% block title %}Aurale{% endblock %}</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='css/base.css') }}" rel="stylesheet" />
+{% block styles %}{% endblock %}
+  </head>
+
+  <body>
+
+    <nav class="navbar navbar-expand-md sticky-top aurale-nav" style="z-index:1030">
+      <div class="container" style="max-width:1152px">
+        
+    <a href="{{ pagina_url('home') }}" class="aurale-brand">
+      <svg viewBox="0 0 80 90">
+        <line x1="40" y1="0" x2="40" y2="18" stroke="#EAB2BB" stroke-width="1.5"/>
+        <rect x="33" y="18" width="14" height="8" rx="2" fill="#EAE164"/>
+        <circle cx="40" cy="50" r="22" fill="#EAB2BB"/>
+        <ellipse cx="40" cy="50" rx="22" ry="10" fill="none" stroke="#FFFCF6" stroke-width="1" opacity="0.6"/>
+        <ellipse cx="40" cy="50" rx="15" ry="20" fill="none" stroke="#FFFCF6" stroke-width="1" opacity="0.6"/>
+        <line x1="18" y1="50" x2="62" y2="50" stroke="#FFFCF6" stroke-width="1" opacity="0.6"/>
+        <line x1="40" y1="28" x2="40" y2="72" stroke="#FFFCF6" stroke-width="1" opacity="0.6"/>
+        <path d="M15 35 L16.5 40 L22 41.5 L16.5 43 L15 48 L13.5 43 L8 41.5 L13.5 40 Z" fill="#01326F"/>
+        <path d="M62 32 L63 36 L67 37 L63 38 L62 42 L61 38 L57 37 L61 36 Z" fill="#01326F"/>
+        <path d="M55 58 L56 62 L60 63 L56 64 L55 68 L54 64 L50 63 L54 62 Z" fill="#01326F"/>
+        <path d="M22 60 L23 63 L26 64 L23 65 L22 68 L21 65 L18 64 L21 63 Z" fill="#01326F"/>
+      </svg>
+      <span>Aurale</span>
+    </a>
+        <button class="navbar-toggler aurale-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#auraleMenu" aria-controls="auraleMenu" aria-expanded="false" aria-label="Abrir menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="auraleMenu">
+          <ul class="navbar-nav align-items-md-center gap-md-4 mt-3 mt-md-0">
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.path == '/' else '' }}" href="{{ pagina_url('home') }}">Home</a></li><li class="nav-item dropdown aurale-dd"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Serviços</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="{{ pagina_url('salao') }}">Salão de Festas</a></li><li><a class="dropdown-item" href="{{ pagina_url('catalogo') }}">Catálogo de Itens</a></li></ul></li><li class="nav-item"><a class="nav-link" href="{{ pagina_url('contato') }}">Contato</a></li>
+            <li class="nav-item mt-2 mt-md-0">
+              <a href="{{ pagina_url('orcamento') }}" class="aurale-cta">Solicitar Orçamento</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+{% with mensagens = get_flashed_messages(with_categories=true) %}{% for categoria, mensagem in mensagens %}<div class="container mt-3"><div class="alert alert-{{ {'error':'danger','message':'info'}.get(categoria,categoria) }}" role="alert">{{ mensagem }}</div></div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+
+        <footer class="aurale-footer">
+            <div class="container">
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-5">
+                        <h2 class="aurale-footer-logo">AURALE</h2>
+
+                        <p class="aurale-footer-descricao">
+                            Transformando celebrações em momentos inesquecíveis.
+                        </p>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <h3>PÁGINAS</h3>
+
+                        <ul class="aurale-footer-links">
+                            <li><a href="{{ pagina_url('home') }}">Home</a></li>
+                            <li><a href="{{ pagina_url('salao') }}">Salão de Festas</a></li>
+                            <li><a href="{{ pagina_url('catalogo') }}">Catálogo</a></li>
+                            <li><a href="{{ pagina_url('orcamento') }}">Orçamento</a></li>
+                            <li><a href="{{ pagina_url('contato') }}">Contato</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-6 col-md-4">
+                        <h3>CONTATO</h3>
+                        <p><a href="https://www.instagram.com/auralefestas/" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="aurale-footer-instagram">
+        Instagram
+    </a></p>
+                        
+              
+                        <p>São Gonçalo - RJ</p>
+                    </div>
+
+                </div>
+
+                <div class="aurale-footer-final">
+                    <p>© 2026 Aurale. Todos os direitos reservados.</p>
+                </div>
+
+            </div>
+        </footer>
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body></html>

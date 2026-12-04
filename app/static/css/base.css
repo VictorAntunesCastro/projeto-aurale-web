@@ -1,0 +1,95 @@
+
+      .aurale-nav { background:#FFFCF6; border-bottom:1px solid rgba(234,178,187,.4); box-shadow:0 1px 2px rgba(0,0,0,.05); }
+      .aurale-brand { display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none; }
+      .aurale-brand svg { width:40px; height:40px; }
+      .aurale-brand span { font-family:'Playfair Display',serif; font-weight:900; letter-spacing:.15em; color:#01326F; font-size:1.1rem; text-transform:uppercase; line-height:1; }
+      .aurale-nav .nav-link { color:#01326F; font-weight:600; font-size:.875rem; text-transform:uppercase; letter-spacing:.05em; transition:color .2s; }
+      .aurale-nav .nav-link:hover { color:#1B548D; }
+      .aurale-nav .nav-link.active { color:#EA9DA9; }
+      .aurale-nav .dropdown-menu { background:#fff; border:1px solid rgba(234,178,187,.4); border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,.1); padding:8px 0; min-width:180px; }
+      .aurale-nav .dropdown-item { color:#01326F; font-size:.875rem; font-weight:500; padding:8px 16px; }
+      .aurale-nav .dropdown-item:hover, .aurale-nav .dropdown-item.active { background:rgba(234,178,187,.2); color:#01326F; }
+      .aurale-cta { background:#01326F; color:#fff !important; font-size:.875rem; font-weight:700; padding:8px 20px; border-radius:999px; text-transform:uppercase; letter-spacing:.05em; text-decoration:none; transition:background .2s; display:inline-block; text-align:center; }
+      .aurale-cta:hover { background:#1B548D; }
+      .aurale-toggler { border:0; color:#01326F; padding:4px; }
+      .aurale-toggler:focus { box-shadow:none; }
+      @media (min-width:768px) {
+        .aurale-dd:hover > .dropdown-menu { display:block; margin-top:0; }
+      }
+    
+
+            .aurale-footer {
+                background-color: #01326F;
+                color: white;
+                padding: 50px 0 20px;
+            }
+
+            .aurale-footer-logo {
+                
+                font-family: 'Playfair Display', serif;
+                font-size: 1.8rem;
+                font-weight: 900;
+                letter-spacing: 3px;
+                margin-bottom: 15px;
+            }
+
+            .aurale-footer-descricao {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 0.85rem;
+                line-height: 1.6;
+                max-width: 300px;
+            }
+
+            .aurale-footer h3 {
+                color: #EAE164;
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                margin-bottom: 15px;
+            }
+
+            .aurale-footer-links {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .aurale-footer-links li {
+                margin-bottom: 8px;
+            }
+
+            .aurale-footer-links a {
+                color: rgba(255, 255, 255, 0.75);
+                text-decoration: none;
+                font-size: 0.8rem;
+            }
+
+            .aurale-footer-links a:hover {
+                color: #EAB2BB;
+            }
+
+            .aurale-footer p {
+                font-size: 0.8rem;
+            }
+
+            .aurale-footer-final {
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                margin-top: 35px;
+                padding-top: 20px;
+                text-align: center;
+            }
+
+            .aurale-footer-final p {
+                color: rgba(255, 255, 255, 0.55);
+                margin: 0;
+                font-size: 0.7rem;
+            }
+            .aurale-footer-instagram {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+
+.aurale-footer-instagram:hover {
+    color: #EAB2BB;
+}
+        
