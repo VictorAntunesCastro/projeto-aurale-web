@@ -1,7 +1,7 @@
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
-from flask import Flask, render_template, url_for, request
+from flask import Flask, app, render_template, url_for, request
 from flask_sqlalchemy import SQLAlchemy
 from config import Config
 db = SQLAlchemy()
@@ -23,6 +23,10 @@ def create_app():
         handler.close()
     from app.home import home_bp
     app.register_blueprint(home_bp)
+
+    from app.catalogo import catalogo_bp
+    app.register_blueprint(catalogo_bp)
+
     # O módulo de orçamento depende do model Produto, ainda não entregue.
     if (Path(app.root_path) / 'models.py').exists():
         from app import models
@@ -48,6 +52,9 @@ def create_app():
         db.session.rollback()
         app.logger.error('500: %s', request.path)
         return render_template('500.html'), 500
+
+    from app import models
+
     with app.app_context():
         db.create_all()
     return app
