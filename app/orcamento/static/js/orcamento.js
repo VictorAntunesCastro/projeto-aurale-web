@@ -38,9 +38,25 @@ form.addEventListener("input", function (event) {
   if (event.target.matches(".chip-qtd")) calcularTotal();
 });
 
-btnreset.addEventListener("click", function () {
-  // espera o reset nativo do formulário terminar antes de recalcular
-  setTimeout(calcularTotal, 0);
+btnreset.addEventListener("click", function (event) {
+  // Evita o reset nativo (que restauraria valores/itens vindos de um POST com erro)
+  // e limpa de fato todos os campos preenchíveis, preservando o csrf_token.
+  event.preventDefault();
+  form.querySelectorAll("input:not([type='hidden']):not([type='submit']):not([type='checkbox']), select, textarea").forEach(function (campo) {
+    if (campo.classList.contains("chip-qtd")) {
+      campo.value = "1";
+    } else {
+      campo.value = "";
+    }
+    campo.classList.remove("is-invalid");
+  });
+  chips.forEach(function (chip) {
+    chip.checked = false;
+  });
+  form.querySelectorAll(".invalid-feedback, .alert-danger, .alert-warning").forEach(function (el) {
+    el.remove();
+  });
+  calcularTotal();
 });
 
 // Validação rápida no navegador antes de enviar (o servidor valida de novo)

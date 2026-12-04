@@ -30,8 +30,18 @@ QTD_MAXIMA_POR_ITEM = 500
 
 
 def _produtos_agrupados():
-    """Retorna (lista de produtos, dict {categoria: [produtos]}) ordenados."""
-    produtos = Produto.query.order_by(Produto.categoria, Produto.nome).all()
+    """
+    Retorna (lista de produtos, dict {categoria: [produtos]}) ordenados.
+
+    Usa só os produtos ativos, seguindo a mesma regra do catálogo
+    (campo `ativo` do model Produto). Assim um item desativado não
+    aparece no formulário nem pode ser enviado manualmente no POST.
+    """
+    produtos = (
+        Produto.query.filter_by(ativo=True)
+        .order_by(Produto.categoria, Produto.nome)
+        .all()
+    )
     agrupados = {}
     for produto in produtos:
         agrupados.setdefault(produto.categoria, []).append(produto)

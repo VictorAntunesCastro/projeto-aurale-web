@@ -27,23 +27,47 @@ app/orcamento/
 | GET      | `/orcamento/<protocolo>`  | Mostra o orçamento salvo                           |
 | GET/POST | `/orcamento/consultar`    | Busca um orçamento pelo protocolo                  |
 
-## O que preciso das outras partes para integrar
+## Models e forms do módulo
 
-1. **Base do projeto (Pâmella)**
-   - `app/__init__.py` exportando `db = SQLAlchemy()`; dentro de `create_app()`:
-     ```python
-     from app.orcamento import orcamento_bp
-     app.register_blueprint(orcamento_bp)
-     ```
-   - `base.html` com os blocos `title`, `styles`, `content` e `scripts`, e mostrando as mensagens `flash` (categorias `success` / `danger`).
-   - Página de erro 404 (é usada quando o protocolo não existe).
-   - Links do menu e da Home trocados para `url_for('orcamento.solicitar')`.
-2. **Model Produto (João Vitor)**, em `app/models.py`
-   - Campos `id`, `nome`, `categoria`, `preco`; nome da tabela `produto` (o padrão do Flask-SQLAlchemy para a classe `Produto`).
-   - Importar meus models no fim do `models.py` para o `db.create_all()` criar as tabelas:
-     `from app.orcamento.models import Orcamento, ItemOrcamento  # noqa`
-   - Incluir no `seed.py` o item **"Salão de festas" (R$ 1.500, categoria "Salão")**, que estava no orçamento do Trabalho 1.
-3. **requirements.txt**: `Flask`, `Flask-SQLAlchemy`, `Flask-WTF`, `python-dotenv`.
+| Tipo  | Nome                    | Descrição                                                                 |
+| ----- | ----------------------- | ------------------------------------------------------------------------- |
+| Model | `Orcamento`             | Tabela `orcamentos`: protocolo, dados do cliente/evento, total e status    |
+| Model | `ItemOrcamento`         | Tabela `itens_orcamento`: produto (FK `produto.id`), nome, preço e quantidade copiados no momento do pedido |
+| Form  | `OrcamentoForm`         | Nome, e-mail, telefone, convidados, tipo e data do evento (não aceita data passada) e observações |
+| Form  | `ConsultaOrcamentoForm` | Campo do protocolo para consulta                                           |
+
+Regras importantes:
+- Só aparecem no formulário os produtos **ativos** (`Produto.ativo = True`), a mesma regra do catálogo.
+- O total mostrado pelo JavaScript é só uma prévia; o valor oficial é **recalculado no servidor** com os preços do banco.
+
+## Log (debug)
+
+Tudo vai para `logs/aurale.log` (configurado na base do projeto):
+- `DEBUG`: acesso ao formulário, consultas e exibição de orçamentos;
+- `INFO`: orçamento criado (protocolo, cliente, nº de itens, total) e protocolos não encontrados;
+- `WARNING`: formulário enviado com erros (mostra quais campos falharam);
+- `ERROR`: falha ao salvar no banco (com traceback).
+
+## Integração com as outras partes
+
+| Dependência                                                   | Responsável | Situação |
+| ------------------------------------------------------------- | ----------- | -------- |
+| `db`, `create_app()` registrando `orcamento_bp`, `base.html` com blocos e `flash`, página 404, log em arquivo | Pâmella | ✅ Integrado |
+| Links do menu, Home e footer apontando para `/orcamento`      | Pâmella     | ✅ Integrado |
+| Model `Produto` (tabela `produto`: `id`, `nome`, `categoria`, `preco`, `ativo`) e `seed.py` | João Vitor | ✅ Integrado |
+| Botão "Solicitar orçamento" no detalhe do produto             | João Vitor  | ✅ Integrado |
+| Item "Salão de festas" (R$ 1.500, categoria "Salão") no `seed.py`, como no Trabalho 1 | João Vitor | ⏳ Opcional: aparece no orçamento automaticamente quando for cadastrado |
+| `/painel` listando orçamentos (`from app.orcamento.models import Orcamento`) | Lucas | ⏳ Parte do Lucas |
+
+## Como testar localmente
+
+```bash
+python -m pip install -r requirements.txt
+python seed.py                      # cadastra os produtos do catálogo
+python -m flask --app run run --debug
+```
+
+Abra `/orcamento`, envie um pedido, anote o protocolo e consulte em `/orcamento/consultar`.
 
 ## Guia do usuário (orçamento)
 
