@@ -9,20 +9,17 @@
   --borda: #d9dde6;
 }
 
-body {
+/* Fontes aplicadas só ao conteúdo do módulo de orçamento, para não
+   alterar a navbar e o footer compartilhados do base.html. */
+.hero-orcamento,
+.form-wrapper {
   font-family: "Nunito", sans-serif;
   color: var(--texto);
 }
 
-h1, h2, h3, h4, h5 {
+.hero-orcamento :is(h1, h2, h3, h4, h5),
+.form-wrapper :is(h1, h2, h3, h4, h5) {
   font-family: "Playfair Display", serif;
-}
-
-/* ---------- HEADER ---------- */
-#header {
-  position: sticky;
-  top: 0;
-  z-index: 1030;
 }
 
 /* ---------- HERO ---------- */
@@ -243,3 +240,7 @@ h1, h2, h3, h4, h5 {
 .tabela-itens th { color: var(--azul-escuro); font-size: 0.8rem; }
 .total-final { font-size: 1.15rem; color: var(--azul-escuro); }
 .consulta-wrapper { max-width: 560px; }
+.consulta-wrapper .input-group > .btn-aurale-enviar {
+  border-radius: 0 0.55rem 0.55rem 0;
+  letter-spacing: 0.05em;
+}
