@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Painel - Aurale{% endblock %}
+
+{% block content %}
+<main class="container my-5">
+  <h1>Painel</h1>
+  <p class="text-muted">
+    Página de apoio para acompanhar os orçamentos e mensagens de contato
+    salvos no banco de dados.
+  </p>
+
+  <section class="mt-4">
+    <h2>Orçamentos</h2>
+    {% if orcamentos %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Protocolo</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Tipo de evento</th>
+            <th>Data do evento</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for orcamento in orcamentos %}
+          <tr>
+            <td>
+              <a href="{{ url_for('orcamento.detalhe', protocolo=orcamento.protocolo) }}">
+                {{ orcamento.protocolo }}
+              </a>
+            </td>
+            <td>{{ orcamento.nome }}</td>
+            <td>{{ orcamento.email }}</td>
+            <td>{{ orcamento.tipo_evento }}</td>
+            <td>{{ orcamento.data_evento.strftime('%d/%m/%Y') }}</td>
+            <td>{{ orcamento.valor_total|brl }}</td>
+            <td>{{ orcamento.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>Nenhum orçamento ainda.</p>
+    {% endif %}
+  </section>
+
+  <section class="mt-5">
+    <h2>Mensagens de contato</h2>
+    {% if mensagens %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Mensagem</th>
+            <th>Recebida em</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for mensagem in mensagens %}
+          <tr>
+            <td>{{ mensagem.nome }}</td>
+            <td>{{ mensagem.email }}</td>
+            <td>{{ mensagem.telefone }}</td>
+            <td>{{ mensagem.mensagem }}</td>
+            <td>{{ mensagem.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p>Nenhuma mensagem ainda.</p>
+    {% endif %}
+  </section>
+
+  <section class="mt-5">
+    <h2>Agendamento de visitas (Salão)</h2>
+    <p class="text-muted">Em breve — módulo do Salão ainda não integrado.</p>
+  </section>
+</main>
+{% endblock %}

@@ -35,6 +35,9 @@ def create_app():
             app.register_blueprint(orcamento_bp)
     from app.contato import contato_bp
     app.register_blueprint(contato_bp)
+
+    from app.painel import painel_bp
+    app.register_blueprint(painel_bp)
     # Registrar aqui o blueprint de salão após integração.
     @app.context_processor
     def navigation():
